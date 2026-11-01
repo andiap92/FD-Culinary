@@ -1,13 +1,14 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname, join, normalize, resolve, sep } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const publicRoot = resolve(projectRoot, "public");
 const sourceRoot = resolve(projectRoot, "src");
-const port = Number(globalThis.process?.env?.PORT) || 3000;
-const host = globalThis.process?.env?.HOST || "0.0.0.0";
+const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || "0.0.0.0";
+const maxUrlLength = 2048;
 
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
@@ -23,35 +24,63 @@ const mimeTypes = {
   ".webm": "video/webm"
 };
 
-/** Mengubah URL permintaan menjadi lokasi berkas yang aman di dalam folder aset. */
-function resolveRequestPath(requestUrl = "/") {
-  const pathname = decodeURIComponent(new URL(requestUrl, "http://localhost").pathname);
+const securityHeaders = {
+  "Cache-Control": "no-cache",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Origin-Agent-Cluster": "?1",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "X-Permitted-Cross-Domain-Policies": "none",
+  "X-XSS-Protection": "0"
+};
 
-  if (pathname === "/") {
-    return join(publicRoot, "index.html");
+/** Return a static asset path only when its decoded path remains inside an allowed root. */
+function resolveRequestPath(requestUrl = "/") {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(requestUrl, "http://localhost").pathname);
+  } catch {
+    return null;
   }
+
+  if (pathname.includes("\\") || pathname.includes("\0")) return null;
+  if (pathname === "/") return join(publicRoot, "index.html");
 
   const isSourceFile = pathname.startsWith("/src/");
   const root = isSourceFile ? sourceRoot : publicRoot;
   const relativePath = isSourceFile ? pathname.slice(5) : pathname.slice(1);
-  const filePath = resolve(root, normalize(relativePath));
-  const isInsideRoot = filePath === root || filePath.startsWith(`${root}${sep}`);
-
-  return isInsideRoot ? filePath : null;
+  const filePath = resolve(root, relativePath);
+  return filePath.startsWith(`${root}${sep}`) ? filePath : null;
 }
 
-/** Mengirim respons kesalahan teks biasa dengan kode status yang sesuai. */
 function sendError(response, statusCode, message) {
-  response.writeHead(statusCode, { "Content-Type": "text/plain; charset=utf-8" });
+  response.writeHead(statusCode, {
+    ...securityHeaders,
+    "Cache-Control": "no-store",
+    "Content-Type": "text/plain; charset=utf-8"
+  });
   response.end(message);
 }
 
-/** Membaca dan mengirim aset statis serta menolak akses keluar dari folder aset. */
 async function handleRequest(request, response) {
-  const filePath = resolveRequestPath(request.url);
+  if (request.url.length > maxUrlLength) {
+    sendError(response, 414, "URI too long");
+    return;
+  }
 
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    response.setHeader("Allow", "GET, HEAD");
+    sendError(response, 405, "Method not allowed");
+    return;
+  }
+
+  const filePath = resolveRequestPath(request.url);
   if (!filePath) {
-    sendError(response, 403, "Forbidden");
+    sendError(response, 400, "Bad request");
     return;
   }
 
@@ -59,20 +88,23 @@ async function handleRequest(request, response) {
     const content = await readFile(filePath);
     const contentType = mimeTypes[extname(filePath).toLowerCase()] ?? "application/octet-stream";
     response.writeHead(200, {
-      "Cache-Control": "no-cache",
+      ...securityHeaders,
+      "Content-Length": content.length,
       "Content-Type": contentType
     });
-    response.end(content);
+    response.end(request.method === "HEAD" ? undefined : content);
   } catch (error) {
-    const statusCode = error.code === "ENOENT" ? 404 : 500;
+    const statusCode = error.code === "ENOENT" || error.code === "EISDIR" ? 404 : 500;
     sendError(response, statusCode, statusCode === 404 ? "Not found" : "Server error");
   }
 }
 
-/** Menampilkan alamat server setelah proses mulai mendengarkan permintaan. */
-function handleListen() {
-  console.log(`FD Culinary is listening on ${host}:${port}`);
-}
-
-const server = createServer(handleRequest);
-server.listen(port, host, handleListen);
+const server = createServer({ maxHeaderSize: 8 * 1024 }, handleRequest);
+server.headersTimeout = 10_000;
+server.requestTimeout = 15_000;
+server.keepAliveTimeout = 5_000;
+server.maxRequestsPerSocket = 1000;
+server.on("clientError", (_error, socket) => {
+  if (socket.writable) socket.end("HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n");
+});
+server.listen(port, host, () => console.log(`FD Culinary is listening on ${host}:${port}`));

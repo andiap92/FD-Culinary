@@ -6,7 +6,8 @@
   "description": "Modern product catalog for FD Culinary",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "stress": "node scripts/stress-test.js"
   },
   "engines": {
     "node": ">=24.22.1 <25"
