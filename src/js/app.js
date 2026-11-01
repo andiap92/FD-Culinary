@@ -222,13 +222,13 @@ function getVisibleProducts() {
 }
 
 /** Membuat struktur kartu yang bermakna untuk satu produk katalog. */
-function createProductCard(product, index) {
+function createProductCard(product) {
   const option = getProductOption(product);
   const sizeSelector = createSizeSelector(product, option.sizeKey);
   const cartEntry = state.cart.get(`${product.id}:${option.sizeKey}`);
   const quantity = cartEntry?.quantity ?? 0;
   return `
-    <article class="product-card reveal-card" data-product-card="${product.id}" style="--delay: ${index * 55}ms">
+      <article class="product-card" data-product-card="${product.id}">
       <div class="product-image interactive-image${option.sizeKey === drinkSizes[1].key ? " is-liter" : ""}">
         <img src="${product.image}" alt="${product.name}, ${option.sizeLabel}" loading="lazy" />
       </div>
