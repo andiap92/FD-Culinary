@@ -2,6 +2,8 @@
 
 Katalog web statis yang dilayani dengan server Node.js kecil.
 
+Untuk memahami struktur proyek, tanggung jawab setiap file, dan alur katalog hingga checkout, baca [Dokumentasi Kode](DOKUMENTASI-KODE.md).
+
 ## Menjalankan lokal
 
 Gunakan Node.js 24 LTS (versi stabil terbaru yang dipilih untuk proyek ini):
