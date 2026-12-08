@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1540" viewBox="0 0 1200 1540" role="img" aria-labelledby="title description">
+  <title id="title">Alur pembayaran FD Culinary melalui WhatsApp dan QRIS BCA</title>
+  <desc id="description">Pelanggan memilih produk dan checkout. Website menyiapkan ID pesanan dan ringkasan untuk WhatsApp. Owner mengonfirmasi pesanan lalu mengirim gambar QRIS dan nominal. Pelanggan membayar dan mengirim bukti. Owner memeriksa transaksi masuk di BCA Merchant, lalu mengonfirmasi pesanan.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1 1 L10 6 L1 11" fill="none" stroke="#8a684e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#61452f" flood-opacity=".09"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1540" fill="#fbf5e9"/>
+  <circle cx="1090" cy="135" r="120" fill="#f1e2c9" opacity=".5"/>
+  <circle cx="90" cy="1420" r="160" fill="#e9efe6" opacity=".7"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#2f241d">
+    <text x="100" y="92" fill="#856143" font-size="19" font-weight="700" letter-spacing="3">FD CULINARY · OPSI 1</text>
+    <text x="100" y="155" font-family="Georgia, serif" font-size="48" font-weight="700">Pembayaran lewat WhatsApp</text>
+    <text x="100" y="197" fill="#766b60" font-size="22">QRIS BCA dikirim owner di chat, pembayaran diverifikasi manual.</text>
+
+    <!-- Flow cards -->
+    <g filter="url(#shadow)">
+      <rect x="180" y="250" width="840" height="142" rx="24" fill="#fffdf9" stroke="#eadcc9" stroke-width="2"/>
+      <rect x="180" y="430" width="840" height="142" rx="24" fill="#fffdf9" stroke="#eadcc9" stroke-width="2"/>
+      <rect x="180" y="610" width="840" height="170" rx="24" fill="#f4f0e5" stroke="#cfc09d" stroke-width="2"/>
+      <rect x="180" y="818" width="840" height="142" rx="24" fill="#fffdf9" stroke="#eadcc9" stroke-width="2"/>
+      <rect x="180" y="998" width="840" height="170" rx="24" fill="#e9efe6" stroke="#cedbcf" stroke-width="2"/>
+      <rect x="180" y="1206" width="840" height="142" rx="24" fill="#fffdf9" stroke="#d8e4d8" stroke-width="2"/>
+    </g>
+
+    <!-- Sequence numbers -->
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <circle cx="230" cy="298" r="27" fill="#75452d"/><text x="230" y="305" fill="#fff">1</text>
+      <circle cx="230" cy="478" r="27" fill="#75452d"/><text x="230" y="485" fill="#fff">2</text>
+      <circle cx="230" cy="658" r="27" fill="#5e765f"/><text x="230" y="665" fill="#fff">3</text>
+      <circle cx="230" cy="866" r="27" fill="#75452d"/><text x="230" y="873" fill="#fff">4</text>
+      <circle cx="230" cy="1046" r="27" fill="#5e765f"/><text x="230" y="1053" fill="#fff">5</text>
+      <circle cx="230" cy="1254" r="27" fill="#304638"/><text x="230" y="1261" fill="#fff">6</text>
+    </g>
+
+    <!-- Card copy -->
+    <g font-size="20">
+      <text x="285" y="292" fill="#856143" font-size="16" font-weight="700" letter-spacing="2">PELANGGAN · WEBSITE</text>
+      <text x="285" y="332" font-size="25" font-weight="700">Pilih produk dan checkout</text>
+      <text x="285" y="365" fill="#766b60">Website menyiapkan ringkasan pesanan dan ID pesanan.</text>
+
+      <text x="285" y="472" fill="#856143" font-size="16" font-weight="700" letter-spacing="2">PELANGGAN → OWNER · WHATSAPP</text>
+      <text x="285" y="512" font-size="25" font-weight="700">Pesan terbuka di WhatsApp</text>
+      <text x="285" y="545" fill="#766b60">Pelanggan mengirim detail produk, jumlah, alamat, dan ID pesanan.</text>
+
+      <text x="285" y="652" fill="#5e765f" font-size="16" font-weight="700" letter-spacing="2">OWNER · WHATSAPP</text>
+      <text x="285" y="692" font-size="25" font-weight="700">Konfirmasi pesanan dan ongkir</text>
+      <text x="285" y="725" fill="#5f6256">Owner cek stok, alamat, total akhir, lalu kirim gambar QRIS BCA</text>
+      <text x="285" y="754" fill="#5f6256">beserta nominal yang harus dibayar di chat.</text>
+
+      <text x="285" y="860" fill="#856143" font-size="16" font-weight="700" letter-spacing="2">PELANGGAN · APLIKASI PEMBAYARAN</text>
+      <text x="285" y="900" font-size="25" font-weight="700">Scan QRIS dan lakukan pembayaran</text>
+      <text x="285" y="933" fill="#766b60">Pelanggan membayar sesuai nominal yang dikirim owner.</text>
+
+      <text x="285" y="1040" fill="#5e765f" font-size="16" font-weight="700" letter-spacing="2">OWNER · BCA MERCHANT</text>
+      <text x="285" y="1080" font-size="25" font-weight="700">Periksa transaksi masuk</text>
+      <text x="285" y="1113" fill="#5f6256">Cocokkan nominal dan transaksi berhasil di aplikasi/dashboard BCA,</text>
+      <text x="285" y="1142" fill="#5f6256">bukan hanya dari screenshot bukti bayar.</text>
+
+      <text x="285" y="1248" fill="#304638" font-size="16" font-weight="700" letter-spacing="2">OWNER → PELANGGAN · WHATSAPP</text>
+      <text x="285" y="1288" font-size="25" font-weight="700">Konfirmasi pembayaran dan proses pesanan</text>
+      <text x="285" y="1321" fill="#766b60">Owner menandai lunas secara manual, lalu mengabari pelanggan.</text>
+    </g>
+
+    <!-- Connectors -->
+    <g fill="none" stroke="#8a684e" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M600 396 L600 421"/>
+      <path d="M600 576 L600 601"/>
+      <path d="M600 784 L600 809"/>
+      <path d="M600 964 L600 989"/>
+      <path d="M600 1172 L600 1197"/>
+    </g>
+
+    <rect x="180" y="1390" width="840" height="88" rx="18" fill="#331b10"/>
+    <text x="215" y="1427" fill="#f1e2c9" font-size="16" font-weight="700" letter-spacing="2">CATATAN QRIS STATIS</text>
+    <text x="215" y="1458" fill="#fffdf9" font-size="18">Nominal diisi pelanggan; owner perlu mencocokkan nilai dan transaksi masuk.</text>
+  </g>
+</svg>

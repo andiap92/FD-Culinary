@@ -71,7 +71,7 @@ async function handleRequest(request, response) {
     sendError(response, 414, "URI too long");
     return;
   }
-
+  
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.setHeader("Allow", "GET, HEAD");
     sendError(response, 405, "Method not allowed");
